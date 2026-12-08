@@ -14,9 +14,12 @@ param principalId string
 @description('Region for Foundry and its model; must support Agent Service and gpt-4.1-mini.')
 param foundryLocation string = location
 
-var tags = {
+@description('Additional tags applied to the resource group and taggable resources. Required azd tags take precedence.')
+param additionalTags object = {}
+
+var tags = union(additionalTags, {
   'azd-env-name': environmentName
-}
+})
 
 resource resourceGroup 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: 'rg-voice-ticket-${environmentName}'

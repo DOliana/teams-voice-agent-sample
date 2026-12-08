@@ -115,6 +115,13 @@ Foundry tracing uses a workspace-based Application Insights resource and a Log A
 
 **Public networking is enabled.** The API allows 13 US `AzureConnectors` / `PowerPlatformPlex` service tags plus the Foundry region's `AzureCloud` service tag for scenario 2, and denies other sources. These are shared Microsoft ranges, not your tenant's identity; the regional AzureCloud tag is not Foundry-specific. Keep Function-key authentication. SCM deployment access is separate, requires authentication, and disables basic publishing credentials. Storage is publicly reachable but requires authentication.
 
+The template adds only the required `azd` discovery tags by default. To add your own tags, select or create the intended `azd` environment, then set a JSON object before running `azd provision`:
+
+```powershell
+azd env set AZURE_RESOURCE_TAGS '{"CostCenter":"demo","Purpose":"testing"}'
+```
+
+`azd` stores this value in the selected environment's ignored `.azure` folder, not in the published template. If the variable is unset, `additionalTags` defaults to an empty object. Custom tags apply to the resource group and all resources that already accept the shared tags; required `azd-env-name` and `azd-service-name` values take precedence. With Bicep directly, supply the `additionalTags` object parameter instead. To remove custom tags on the next provisioning run, set `AZURE_RESOURCE_TAGS` to `'{}'`. Tags are visible in Azure resource metadata: do not use them for secrets. See [azd environment variables](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/manage-environment-variables) and [Bicep object tags](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources-bicep#apply-an-object).
 
 Check regions supporting Flex Consumption:
 
@@ -257,6 +264,7 @@ This checks network denial, **not** Function-key authentication. A direct laptop
 - Remove the tool connection, agent, uploaded knowledge, and dedicated Teams resource account separately when no longer needed. Do not delete shared assets.
 - Publish source files only. `.gitignore` excludes local settings, `.env`, `.azure`, build outputs, `.artifacts`, and private `internal` notes. Do not upload this entire working folder or a deployment ZIP as source.
 - Before public release, check the staged file list for keys, generated hostnames, tenant/subscription IDs, private links, logs, and exported conversations. Rotate any key that was accidentally shared.
+- Check author and committer metadata throughout the Git history before publishing. Use your GitHub no-reply email for public commits if you do not want to expose your work email; changing Git configuration does not update existing commits.
 - No Copilot Studio agent export is included. Recreate the agent using steps 4-6; `azd` is not an agent installer.
 
 The API logs only synthetic lookup outcomes, not audio, conversations, keys, or caller identity. Platform logging and retention still apply. Trusted caller identity, real ticket authorization, production monitoring, and Teams chat deployment are **not implemented**. Do not connect real tickets without designing those controls first.
