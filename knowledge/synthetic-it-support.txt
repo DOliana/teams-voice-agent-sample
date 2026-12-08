@@ -1,0 +1,16 @@
+SYNTHETIC TEST KNOWLEDGE - NOT REAL COMPANY POLICY
+
+These are made-up instructions for testing an AI agent.
+They must not be used to troubleshoot real systems.
+
+Article ID: TEST-VPN-01
+Title: Aster VPN connection error
+For Aster VPN error 734, close the Aster client, wait 23 minutes,
+and reopen it. If the error remains, contact the test service desk.
+Never disable endpoint protection.
+
+Article ID: TEST-WIFI-02
+Title: Guest Wi-Fi in the Orion test room
+The guest Wi-Fi network in the Orion test room is Orion-Lab-Guest.
+The test access voucher lasts 43 minutes.
+No Wi-Fi password is included in this knowledge file.

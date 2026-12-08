@@ -1,0 +1,90 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Synthetic ticket status",
+    "version": "1.0.0",
+    "description": "Read the current status of made-up support tickets for a voice-agent demonstration. This API has no access to real tickets and cannot change anything."
+  },
+  "host": "YOUR-FUNCTION-APP.azurewebsites.net",
+  "basePath": "/api",
+  "schemes": ["https"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "functionKey": {
+      "type": "apiKey",
+      "name": "x-functions-key",
+      "in": "header",
+      "description": "A function-specific access key, stored in the tool connection. Never ask a caller to speak this key."
+    }
+  },
+  "security": [{"functionKey": []}],
+  "paths": {
+    "/tickets/{ticketId}": {
+      "get": {
+        "operationId": "GetTicketStatus",
+        "summary": "Get a synthetic support ticket's status",
+        "description": "Use when a caller asks for a ticket's status or progress. Ask for the ticket ID if it is missing; do not guess an ID. Only three-digit synthetic IDs such as 123 are supported. Read the status and summary from the response. A 404 means the ticket was not found; an authentication or service error does not mean the ticket was not found.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "^[0-9]{3}$",
+            "description": "The caller's three-digit synthetic ticket ID, for example 123, 124 or 125. Convert clearly spoken numbers or digits into this format, such as 'one two three' or 'one hundred twenty-three' to '123'; ask for clarification when uncertain."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synthetic ticket found.",
+            "schema": {"$ref": "#/definitions/TicketStatus"},
+            "examples": {
+              "application/json": {
+                "ticketId": "123",
+                "title": "Aster VPN connection issue",
+                "status": "In progress",
+                "summary": "The test support team is investigating the VPN connection.",
+                "isSynthetic": true
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ticket ID format. Ask for a three-digit ID such as 123.",
+            "schema": {"$ref": "#/definitions/ApiError"}
+          },
+          "401": {
+            "description": "Missing or invalid Function key. Do not ask the caller for credentials; report that the lookup service is unavailable."
+          },
+          "404": {
+            "description": "The ID has a valid format but no synthetic ticket exists with that ID.",
+            "schema": {"$ref": "#/definitions/ApiError"}
+          },
+          "default": {
+            "description": "Unexpected service failure. Do not invent a ticket status."
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "TicketStatus": {
+      "type": "object",
+      "required": ["ticketId", "title", "status", "summary", "isSynthetic"],
+      "properties": {
+        "ticketId": {"type": "string", "description": "The normalized synthetic ticket ID."},
+        "title": {"type": "string", "description": "The made-up ticket's short title."},
+        "status": {"type": "string", "description": "The current synthetic ticket status."},
+        "summary": {"type": "string", "description": "A short explanation suitable for reading aloud."},
+        "isSynthetic": {"type": "boolean", "description": "Always true: this is demonstration data, not a real support ticket."}
+      }
+    },
+    "ApiError": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string", "description": "Machine-readable error: invalid_ticket_id or ticket_not_found."},
+        "message": {"type": "string", "description": "A short explanation of the failed lookup."}
+      }
+    }
+  }
+}

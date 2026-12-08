@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Teams voice agent with synthetic ticket lookup</title>
+  <desc id="description">A same-tenant Teams caller calls an AI Agent resource account linked to a Copilot Studio Customer Conversation agent. The agent searches uploaded synthetic knowledge stored in Dataverse and calls an Azure Function through a REST tool using a maker connection and Function key. Azure Storage holds packages and host data, not tickets. Azure is deployed with azd and Bicep; Teams and Copilot Studio are configured manually.</desc>
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#0078D4" stroke-width="1.5"/></marker>
+    <marker id="purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#5C2D91" stroke-width="1.5"/></marker>
+    <marker id="green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#107C10" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#000000">
+    <text x="40" y="65" font-size="28" font-weight="bold">Teams voice agent + synthetic ticket lookup</text>
+    <text x="40" y="120" font-size="16">Direct Teams calling | Customer Conversation harness | No Dynamics dependency</text>
+    <g fill="none" stroke-width="2">
+      <rect x="560" y="150" width="640" height="610" rx="12" stroke="#5C2D91"/>
+      <rect x="1220" y="150" width="360" height="610" rx="12" stroke="#0078D4"/>
+    </g>
+    <text x="580" y="193" font-size="16">Copilot Studio / Power Platform (manual setup)</text>
+    <text x="1240" y="193" font-size="16">Azure (azd + Bicep)</text>
+    <g stroke-width="2">
+      <rect x="40" y="250" width="210" height="180" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+      <rect x="310" y="250" width="210" height="180" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+      <rect x="590" y="250" width="290" height="180" rx="12" stroke="#107C10" fill="#DFF6DD"/>
+      <rect x="950" y="250" width="220" height="180" rx="12" stroke="#5C2D91" fill="#E8DAEF"/>
+      <rect x="1250" y="250" width="300" height="180" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+      <rect x="590" y="550" width="290" height="180" rx="12" stroke="#107C10" fill="#DFF6DD"/>
+      <rect x="1250" y="550" width="300" height="180" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="145" y="320"><tspan x="145">Teams caller</tspan><tspan x="145" dy="25">Same tenant</tspan><tspan x="145" dy="25">Audio call</tspan></text>
+      <text x="415" y="320"><tspan x="415">AI Agent</tspan><tspan x="415" dy="25">resource account</tspan><tspan x="415" dy="25">Phone license</tspan></text>
+      <text x="735" y="320"><tspan x="735">Customer Conversation</tspan><tspan x="735" dy="25">agent</tspan><tspan x="735" dy="25">Listening + spoken answers</tspan></text>
+      <text x="1060" y="320"><tspan x="1060">REST API tool</tspan><tspan x="1060" dy="25">GetTicketStatus</tspan><tspan x="1060" dy="25">Maker connection + key</tspan></text>
+      <text x="1400" y="320"><tspan x="1400">Azure Function (.NET 10)</tspan><tspan x="1400" dy="25">Tickets 123 / 124 / 125</tspan><tspan x="1400" dy="25">Read-only, in-memory data</tspan></text>
+      <text x="735" y="620"><tspan x="735">Uploaded test knowledge</tspan><tspan x="735" dy="25">Synthetic IT articles</tspan><tspan x="735" dy="25">Stored in Dataverse</tspan></text>
+      <text x="1400" y="620"><tspan x="1400">Azure Storage</tspan><tspan x="1400" dy="25">Packages + host data</tspan><tspan x="1400" dy="25">No ticket database</tspan></text>
+    </g>
+    <g fill="none" stroke-width="2">
+      <path d="M260 340 H300" stroke="#0078D4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+      <path d="M530 340 H580" stroke="#0078D4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+      <path d="M890 340 H940" stroke="#5C2D91" marker-start="url(#purple)" marker-end="url(#purple)"/>
+      <path d="M1180 340 H1240" stroke="#5C2D91" marker-start="url(#purple)" marker-end="url(#purple)"/>
+      <path d="M735 440 V540" stroke="#107C10" marker-start="url(#green)" marker-end="url(#green)"/>
+      <path d="M1400 440 V540" stroke="#0078D4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+    </g>
+    <text x="940" y="230" font-size="14">HTTPS + Function key + US connector service-tag allowlist</text>
+    <text x="750" y="483" font-size="16"><tspan x="750">Document search</tspan><tspan x="750" dy="25">+ grounded answer</tspan></text>
+    <text x="1260" y="483" font-size="16"><tspan x="1260">Managed</tspan><tspan x="1260" dy="25">identity</tspan></text>
+    <text x="40" y="483" font-size="16"><tspan x="40">No PSTN number for same-tenant calls.</tspan><tspan x="40" dy="25">Arrows show requests and responses.</tspan><tspan x="40" dy="25">The shared key does not identify a caller.</tspan></text>
+    <text x="40" y="823" font-size="16"><tspan x="40">Synthetic tests only. Platform transcripts and temporary storage still apply.</tspan><tspan x="40" dy="25">Not implemented: trusted caller identity, real tickets, production monitoring, or Teams chat deployment.</tspan></text>
+  </g>
+</svg>

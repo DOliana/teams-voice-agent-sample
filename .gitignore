@@ -1,0 +1,11 @@
+/internal/
+.env
+.env.*
+!.env.example
+.azure/
+**/bin/
+**/obj/
+**/local.settings.json
+**/TestResults/
+.artifacts/
+*.user
