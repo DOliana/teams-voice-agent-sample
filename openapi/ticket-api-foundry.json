@@ -1,0 +1,92 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Synthetic ticket status",
+    "version": "1.0.0",
+    "description": "Read-only status of fictional support tickets. No real tickets and no write operations."
+  },
+  "servers": [
+    { "url": "https://YOUR-FUNCTION-APP.azurewebsites.net/api" }
+  ],
+  "security": [{ "functionKey": [] }],
+  "paths": {
+    "/ticket-lookups/{ticketId}": {
+      "get": {
+        "operationId": "GetTicketStatus",
+        "summary": "Get the current status of a synthetic support ticket",
+        "description": "Look up a caller-provided three-digit ticket ID. Ask for a missing or unclear ID; never guess. The response has found=true and the ticket, or found=false and ticket=null when no ticket exists. Authentication, connection and service failures mean lookup is unavailable, not that the ticket is missing.",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "description": "Three ASCII digits, for example 123. Normalize clearly spoken digits; ask for clarification when uncertain.",
+            "schema": { "type": "string", "pattern": "^[0-9]{3}$" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lookup completed. Check found before reading ticket.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TicketLookupResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ticket ID. Ask for a three-digit ID.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "401": { "description": "Invalid API credential. Report lookup unavailable." },
+          "403": { "description": "Access denied. Report lookup unavailable." },
+          "default": { "description": "Service failure. Report lookup unavailable." }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "functionKey": {
+        "type": "apiKey",
+        "name": "x-functions-key",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "TicketLookupResponse": {
+        "type": "object",
+        "required": ["found", "ticket"],
+        "properties": {
+          "found": { "type": "boolean", "description": "False means no synthetic ticket exists, not a service error." },
+          "ticket": {
+            "nullable": true,
+            "allOf": [{ "$ref": "#/components/schemas/TicketStatus" }]
+          }
+        }
+      },
+      "TicketStatus": {
+        "type": "object",
+        "required": ["ticketId", "title", "status", "summary", "isSynthetic"],
+        "properties": {
+          "ticketId": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "string" },
+          "summary": { "type": "string" },
+          "isSynthetic": { "type": "boolean" }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}

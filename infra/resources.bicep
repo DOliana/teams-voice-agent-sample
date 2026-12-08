@@ -1,5 +1,6 @@
 param location string
 param tags object
+param foundryLocation string = location
 
 var token = uniqueString(resourceGroup().id)
 var deploymentContainerName = 'function-packages'
@@ -21,6 +22,14 @@ var allowedApiServiceTags = [
   'PowerPlatformPlex.SouthCentralUS'
   'PowerPlatformPlex.WestUS'
 ]
+
+var powerPlatformApiRules = [for (serviceTag, index) in allowedApiServiceTags: {
+  name: 'Allow-PowerPlatform-${index}'
+  ipAddress: serviceTag
+  tag: 'ServiceTag'
+  action: 'Allow'
+  priority: 100 + index
+}]
 
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: 'stticket${token}'
@@ -114,13 +123,15 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
       scmMinTlsVersion: '1.2'
       ftpsState: 'Disabled'
       http20Enabled: true
-      ipSecurityRestrictions: [for (serviceTag, index) in allowedApiServiceTags: {
-        name: 'Allow-PowerPlatform-${index}'
-        ipAddress: serviceTag
-        tag: 'ServiceTag'
-        action: 'Allow'
-        priority: 100 + index
-      }]
+      ipSecurityRestrictions: concat(powerPlatformApiRules, [
+        {
+          name: 'Allow-Foundry'
+          ipAddress: 'AzureCloud.${toLower(foundryLocation)}'
+          tag: 'ServiceTag'
+          action: 'Allow'
+          priority: 200
+        }
+      ])
       ipSecurityRestrictionsDefaultAction: 'Deny'
       scmIpSecurityRestrictionsUseMain: false
       scmIpSecurityRestrictionsDefaultAction: 'Allow'

@@ -61,6 +61,22 @@ public sealed partial class TicketLookup(ILogger<TicketLookup> logger)
         return new OkObjectResult(ticket);
     }
 
+    [Function("LookupTicket")]
+    public IActionResult Lookup(
+        [HttpTrigger(AuthorizationLevel.Function, "get", Route = "ticket-lookups/{ticketId?}")]
+        HttpRequest request,
+        string? ticketId)
+    {
+        // Foundry aborts tool execution on HTTP 404; absence is a normal lookup outcome.
+        return Run(request, ticketId) switch
+        {
+            OkObjectResult { Value: TicketStatus ticket } =>
+                new OkObjectResult(new TicketLookupResponse(true, ticket)),
+            NotFoundObjectResult => new OkObjectResult(new TicketLookupResponse(false, null)),
+            var error => error
+        };
+    }
+
     [GeneratedRegex(@"\A[0-9]{3}\z", RegexOptions.CultureInvariant)]
     private static partial Regex TicketIdPattern();
 }
@@ -75,3 +91,8 @@ public sealed record TicketStatus(
 public sealed record ApiError(
     [property: JsonPropertyName("code")] string Code,
     [property: JsonPropertyName("message")] string Message);
+
+/// <summary>A completed ticket lookup, distinguishing absence from service failure.</summary>
+public sealed record TicketLookupResponse(
+    [property: JsonPropertyName("found")] bool Found,
+    [property: JsonPropertyName("ticket")] TicketStatus? Ticket);

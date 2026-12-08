@@ -53,4 +53,45 @@ public sealed class TicketLookupTests
         var error = Assert.IsType<ApiError>(response.Value);
         Assert.Equal("ticket_not_found", error.Code);
     }
+
+    [Theory]
+    [InlineData("123", "In progress")]
+    [InlineData(" 124 ", "Waiting for requester")]
+    public void Foundry_lookup_wraps_the_actual_ticket(string id, string expectedStatus)
+    {
+        var request = new DefaultHttpContext().Request;
+        var result = new TicketLookup(NullLogger<TicketLookup>.Instance).Lookup(request, id);
+
+        var lookup = Assert.IsType<TicketLookupResponse>(Assert.IsType<OkObjectResult>(result).Value);
+        Assert.True(lookup.Found);
+        Assert.NotNull(lookup.Ticket);
+        Assert.Equal(id.Trim(), lookup.Ticket.TicketId);
+        Assert.Equal(expectedStatus, lookup.Ticket.Status);
+        Assert.Equal("no-store", request.HttpContext.Response.Headers.CacheControl.ToString());
+    }
+
+    [Fact]
+    public void Foundry_lookup_reports_absence_without_aborting_the_tool()
+    {
+        var request = new DefaultHttpContext().Request;
+        var result = new TicketLookup(NullLogger<TicketLookup>.Instance).Lookup(request, "999");
+
+        var lookup = Assert.IsType<TicketLookupResponse>(Assert.IsType<OkObjectResult>(result).Value);
+        Assert.False(lookup.Found);
+        Assert.Null(lookup.Ticket);
+        Assert.Equal("no-store", request.HttpContext.Response.Headers.CacheControl.ToString());
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("12")]
+    [InlineData("\u0661\u0662\u0663")]
+    public void Foundry_lookup_preserves_invalid_input_errors(string? id)
+    {
+        var result = new TicketLookup(NullLogger<TicketLookup>.Instance)
+            .Lookup(new DefaultHttpContext().Request, id);
+
+        var error = Assert.IsType<ApiError>(Assert.IsType<BadRequestObjectResult>(result).Value);
+        Assert.Equal("invalid_ticket_id", error.Code);
+    }
 }

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Scenario 2: Copilot Studio policies and Foundry tickets</title>
+  <desc id="description">A Teams caller reaches the existing licensed AI Agent resource account, switched to the Combined IT Support primary agent in Copilot Studio. The primary agent routes policy questions to its IT-Policies sub-agent, which searches the uploaded synthetic file. Ticket questions go to a connected Foundry agent named synthetic-ticket-handler. Its own OpenAPI tool uses a project key connection to call the Azure Function LookupTicket endpoint directly. Dashed arrows show Foundry telemetry sent to Application Insights and Log Analytics. The primary agent does not call the ticket API itself.</desc>
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#0078D4" stroke-width="1.5"/></marker>
+    <marker id="purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#5C2D91" stroke-width="1.5"/></marker>
+    <marker id="green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#107C10" stroke-width="1.5"/></marker>
+    <marker id="gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#495057" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#000000">
+    <text x="40" y="65" font-size="28" font-weight="bold">Scenario 2: Copilot Studio policies + Foundry tickets</text>
+    <text x="40" y="120" font-size="16">Voice stays in Copilot Studio | Separate specialists | Direct Foundry API calls</text>
+    <g fill="none" stroke-width="2">
+      <rect x="500" y="140" width="470" height="760" rx="12" stroke="#5C2D91"/>
+      <rect x="1020" y="140" width="540" height="760" rx="12" stroke="#0078D4"/>
+    </g>
+    <text x="520" y="177" font-size="18">Copilot Studio / Power Platform</text>
+    <text x="1040" y="177" font-size="18">Azure / Microsoft Foundry</text>
+    <g stroke-width="2">
+      <rect x="40" y="650" width="180" height="160" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+      <rect x="260" y="650" width="200" height="160" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+      <rect x="540" y="650" width="390" height="160" rx="12" stroke="#107C10" fill="#DFF6DD"/>
+      <rect x="540" y="390" width="390" height="140" rx="12" stroke="#5C2D91" fill="#E8DAEF"/>
+      <rect x="540" y="200" width="390" height="110" rx="12" stroke="#5C2D91" fill="#E8DAEF"/>
+      <rect x="1060" y="650" width="460" height="160" rx="12" stroke="#107C10" fill="#DFF6DD"/>
+      <rect x="1060" y="390" width="460" height="140" rx="12" stroke="#0078D4" fill="#CFE4FA"/>
+      <rect x="1060" y="200" width="460" height="110" rx="12" stroke="#495057" fill="#F3F2F1"/>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="130" y="710"><tspan x="130">Teams caller</tspan><tspan x="130" dy="25">Same tenant</tspan><tspan x="130" dy="25">Audio call</tspan></text>
+      <text x="360" y="710"><tspan x="360">Existing AI Agent</tspan><tspan x="360" dy="25">resource account</tspan><tspan x="360" dy="25">Keep phone license</tspan></text>
+      <text x="735" y="710"><tspan x="735">Combined IT Support</tspan><tspan x="735" dy="25">Primary agent</tspan><tspan x="735" dy="25">Voice + routing + spoken answers</tspan></text>
+      <text x="735" y="440"><tspan x="735">IT-Policies</tspan><tspan x="735" dy="25">Copilot Studio sub-agent</tspan><tspan x="735" dy="25">Policy and troubleshooting answers</tspan></text>
+      <text x="735" y="240"><tspan x="735">Uploaded synthetic knowledge</tspan><tspan x="735" dy="25">VPN + guest Wi-Fi guidance</tspan><tspan x="735" dy="25">Stored in Dataverse</tspan></text>
+      <text x="1290" y="700"><tspan x="1290">Ticket-Handling (connected agent)</tspan><tspan x="1290" dy="25">Foundry: synthetic-ticket-handler</tspan><tspan x="1290" dy="25">Own OpenAPI tool + project key connection</tspan><tspan x="1290" dy="25">No policy knowledge</tspan></text>
+      <text x="1290" y="440"><tspan x="1290">Azure Function: LookupTicket</tspan><tspan x="1290" dy="25">GET /api/ticket-lookups/{ticketId}</tspan><tspan x="1290" dy="25">Read-only synthetic tickets 123 / 124 / 125</tspan></text>
+      <text x="1290" y="245"><tspan x="1290">Application Insights + Log Analytics</tspan><tspan x="1290" dy="25">Foundry tracing</tspan></text>
+    </g>
+    <g fill="none" stroke-width="2">
+      <path d="M230 730 H250" stroke="#0078D4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+      <path d="M470 730 H530" stroke="#0078D4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+      <path d="M735 640 V540" stroke="#5C2D91" marker-start="url(#purple)" marker-end="url(#purple)"/>
+      <path d="M735 380 V320" stroke="#5C2D91" marker-start="url(#purple)" marker-end="url(#purple)"/>
+      <path d="M940 730 H1050" stroke="#107C10" marker-start="url(#green)" marker-end="url(#green)"/>
+      <path d="M1290 640 V540" stroke="#0078D4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+      <path d="M1530 730 H1540 V255 H1530" stroke="#495057" stroke-dasharray="8 6" marker-end="url(#gray)"/>
+    </g>
+    <text x="750" y="585" font-size="14">Policies</text>
+    <text x="750" y="352" font-size="14">File search</text>
+    <text x="948" y="700" font-size="14">Tickets</text>
+    <text x="1305" y="575" font-size="14"><tspan x="1305">HTTPS + Function key</tspan><tspan x="1305" dy="25">Regional AzureCloud access</tspan></text>
+    <text x="40" y="865" font-size="16">Arrows show requests and responses. Dashed line: Foundry telemetry.</text>
+    <text x="40" y="940" font-size="16">Synthetic data only. Regional IP ranges are shared Azure infrastructure, not tenant identity.</text>
+    <text x="40" y="970" font-size="16">Reuse one licensed Teams account: switch its agent link between scenarios. A second account is optional for simultaneous access.</text>
+  </g>
+</svg>

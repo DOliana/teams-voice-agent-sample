@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:7071/api
+
+### Scenario 1: a missing ticket remains HTTP 404
+GET {{baseUrl}}/tickets/999
+
+### Scenario 2: found ticket with explicit lookup outcome
+GET {{baseUrl}}/ticket-lookups/123
+
+### Scenario 2: absent ticket is found=false, ticket=null
+GET {{baseUrl}}/ticket-lookups/999
+
+### Scenario 2: malformed ID remains HTTP 400
+GET {{baseUrl}}/ticket-lookups/12
